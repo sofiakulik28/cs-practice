@@ -1,9 +1,9 @@
-def parse_record(line: str) -> dict:
+def parse_record(line):
     line = line.strip()
     parts = line.split(';')
     
     if len(parts) != 3:
-        raise ValueError("...й")
+        raise ValueError("ошибка")
     city = parts[0].strip()
     temp_str = parts[1].strip()
     date = parts[2].strip()
@@ -15,7 +15,7 @@ def parse_record(line: str) -> dict:
 
     return {'city': city, 'temperature': temp, 'date': date}
 
-def read_valid(lines: list[str]) -> list[dict]:
+def read_valid(lines):
     valid_records = []
     for line in lines:
         if not line.strip():
@@ -27,7 +27,7 @@ def read_valid(lines: list[str]) -> list[dict]:
             continue 
     return valid_records
 
-def average_by_city(records: list[dict]) -> dict:
+def average_by_city(records):
     totals = {}
     counts = {}
     for r in records:
@@ -38,8 +38,16 @@ def average_by_city(records: list[dict]) -> dict:
         
     return {city: round(totals[city] / counts[city], 1) for city in totals}
 
-def warmest_city(records: list[dict]) -> str:
+def warmest_city(records):
     if not records:
         return ""
+
     averages = average_by_city(records)
-    return max(averages.keys(), key=lambda c: (averages[c], [-ord(char) for char in c]))
+
+    best_city = ""
+
+    for city in averages:
+        if best_city == "" or averages[city] > averages[best_city]:
+            best_city = city
+
+    return best_city
