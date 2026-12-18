@@ -47,7 +47,7 @@ def warmest_city(records):
     best_city = ""
 
     for city in averages:
-        if best_city == "" or averages[city] > averages[best_city]:
+        if best_city == "" or (averages[city] == averages[best_city] and city < best_city):
             best_city = city
 
     return best_city
