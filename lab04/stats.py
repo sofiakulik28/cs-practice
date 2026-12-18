@@ -11,10 +11,7 @@ def parse_record(line: str) -> dict:
     if not city or not date:
         raise ValueError("...")
 
-    try:
-        temp = float(temp_str.replace(',','.'))
-    except ValueError:
-        raise ValueError("not float")
+    temp = float(temp_str.replace(',', '.'))
 
     return {'city': city, 'temperature': temp, 'date': date}
 
