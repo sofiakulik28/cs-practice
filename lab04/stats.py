@@ -41,13 +41,5 @@ def average_by_city(records):
 def warmest_city(records):
     if not records:
         return ""
-
     averages = average_by_city(records)
-
-    best_city = ""
-
-    for city in averages:
-        if best_city == "" or (averages[city] == averages[best_city] and city < best_city):
-            best_city = city
-
-    return best_city
+    return max(averages.keys(), key=lambda c: (averages[c], [-ord(char) for char in c]))
